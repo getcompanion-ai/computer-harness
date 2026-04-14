@@ -1,0 +1,47 @@
+name: Build and push Docker image
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "Git ref of getcompanion-ai/agentcomputer to build from"
+        required: false
+        default: "main"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout agentcomputer source
+        uses: actions/checkout@v4
+        with:
+          repository: getcompanion-ai/agentcomputer
+          ref: ${{ github.event.inputs.source_ref || 'main' }}
+          token: ${{ secrets.AGENTCOMPUTER_PAT }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/computer/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/getcompanion-ai/computer-harness:latest
+            ghcr.io/getcompanion-ai/computer-harness:${{ github.sha }}
+          platforms: linux/amd64
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
