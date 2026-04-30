@@ -12,7 +12,7 @@
         pkgs = import nixpkgs { inherit system; };
 
         version = "latest";
-        image = "ghcr.io/getcompanion-ai/computer-harness";
+        image = "ghcr.io/AgentComputerAI/computer-harness";
 
         computer-harness = pkgs.writeShellScriptBin "computer-harness" ''
           set -euo pipefail

@@ -40,8 +40,8 @@ jobs:
           file: docker/computer/Dockerfile
           push: true
           tags: |
-            ghcr.io/getcompanion-ai/computer-harness:latest
-            ghcr.io/getcompanion-ai/computer-harness:${{ github.sha }}
+            ghcr.io/AgentComputerAI/computer-harness:latest
+            ghcr.io/AgentComputerAI/computer-harness:${{ github.sha }}
           platforms: linux/amd64
           cache-from: type=gha
           cache-to: type=gha,mode=max

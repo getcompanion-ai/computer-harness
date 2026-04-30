@@ -12,7 +12,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 export OPENAI_API_KEY="sk-..."
 
 # Run it
-nix run github:getcompanion-ai/computer-harness
+nix run github:AgentComputerAI/computer-harness
 ```
 
 Or without Nix:
@@ -21,7 +21,7 @@ Or without Nix:
 docker run --rm -it \
   -p 8080:8080 -p 6080:6080 -p 2222:2222 \
   -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
-  ghcr.io/getcompanion-ai/computer-harness:latest
+  ghcr.io/AgentComputerAI/computer-harness:latest
 ```
 
 ## Ports
@@ -37,17 +37,17 @@ docker run --rm -it \
 Override ports with environment variables:
 
 ```bash
-COMPUTER_UI_PORT=9090 COMPUTER_VNC_PORT=9091 nix run github:getcompanion-ai/computer-harness
+COMPUTER_UI_PORT=9090 COMPUTER_VNC_PORT=9091 nix run github:AgentComputerAI/computer-harness
 ```
 
 Pass extra Docker flags through:
 
 ```bash
-nix run github:getcompanion-ai/computer-harness -- -v /path/to/workspace:/home/node/workspace
+nix run github:AgentComputerAI/computer-harness -- -v /path/to/workspace:/home/node/workspace
 ```
 
 Pass extra env vars:
 
 ```bash
-COMPUTER_ENV="-e GITHUB_TOKEN=$GITHUB_TOKEN" nix run github:getcompanion-ai/computer-harness
+COMPUTER_ENV="-e GITHUB_TOKEN=$GITHUB_TOKEN" nix run github:AgentComputerAI/computer-harness
 ```
