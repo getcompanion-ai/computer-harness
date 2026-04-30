@@ -1,5 +1,7 @@
 # computer-harness
 
+<img width=auto height=auto alt="Gemini_Generated_Image_d10lsxd10lsxd10l" src="https://github.com/user-attachments/assets/2f422d7e-0e17-4106-826a-0516f1edc828" />
+
 Run the Agent Computer sandbox locally. Gives you a full desktop environment with Claude, Codex, and OpenCode agents accessible through a browser UI.
 
 ## Quick start
